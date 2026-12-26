@@ -2272,6 +2272,20 @@ Bilety: ticketmaster.pl, livenation.pl, fejka.net.
 
 fot./inf.: LiveNation`,
     instagram: "https://www.instagram.com/p/DgQKEU6gzJ8/"
+  },
+  {
+    date: "2026-12-29",
+    title: "Pomorski Jazz: Wojtek Mazolewski Solo",
+    city: "Gdańsk",
+    place: "Centrum św. Jana",
+    description: `Początek: 19:00.
+
+29 grudnia w ramach cyklu Pomorski Jazz wystąpi Wojtek Mazolewski z projektem „Solo”. Kontrabasista i lider zespołów Pink Freud oraz Wojtek Mazolewski Quintet tym razem koncentruje się na melodycznych możliwościach swojego instrumentu, wykraczając poza jego tradycyjną funkcję w muzyce jazzowej.
+
+Materiał ma kameralny, miejscami filmowy charakter. Akustyczne brzmienie kontrabasu dopełnia elektronika oraz harfa, na której gościnnie zagrała Marysia Osu.
+
+fot. / inf. Nadbałtyckie Centrum Kultury`,
+    url: "https://nck.org.pl/pl/wydarzenie/7301/wojtek-mazolewski-solo-pomorski-jazz"
   }
 ];
 
@@ -2361,10 +2375,10 @@ function createCalendarEventCard(event){
   description.textContent=event.description;
   const link=document.createElement("a");
   link.className="calendar-event-link";
-  link.href=event.instagram.replace(/[.,]+$/,"");
+  link.href=(event.url ?? event.instagram).replace(/[.,]+$/,"");
   link.target="_blank";
   link.rel="noopener";
-  link.textContent="Zobacz na Instagramie";
+  link.textContent=event.url ? "Szczegóły i bilety" : "Zobacz na Instagramie";
   card.append(title,meta,description,link);
   return card;
 }
