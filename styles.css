@@ -45,8 +45,6 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .cover {
   display: grid;
   place-content: center;
-  justify-items: center;
-  gap: 27px;
   min-height: 100vh;
   min-height: 100dvh;
   padding: max(22px, var(--safe-top)) max(10px, var(--safe-right))
@@ -86,8 +84,9 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
   grid-area: mark;
   display: grid;
   place-items: center;
-  width: 100%;
-  aspect-ratio: 1;
+  position: relative;
+  width: var(--mark-size);
+  height: var(--mark-size);
   border: 1px solid #61694d;
   border-radius: 50%;
   background: #192320;
@@ -104,8 +103,8 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
   display: grid;
   place-content: center;
   position: relative;
-  width: 100%;
-  aspect-ratio: 1;
+  width: var(--link-size);
+  height: var(--link-size);
   padding: 9px;
   border: 1px solid #626e59;
   border-radius: 50%;
@@ -152,15 +151,6 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; }
 .cover-link:is(:hover, :focus-visible)::after { background: var(--accent); }
 .cover-orbit:has(.cover-link:is(:hover, :focus-visible)) .cover-logo,
 .cover-logo:is(:hover, :focus-visible) { border-color: var(--yellow); }
-.cover-caption {
-  max-width: 34em;
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
-  text-transform: uppercase;
-}
 
 .panel {
   --panel-width: 620px;
@@ -394,12 +384,12 @@ h2 { font-size: 43px; font-weight: 820; line-height: 1.08; }
 
 @media (max-width: 480px) {
   .cover-orbit { --mark-size: 144px; --link-size: 88px; --spoke: 10px; }
-  .cover-caption { max-width: 27em; }
 }
 
 @media (max-width: 360px) {
-  .cover-orbit { --mark-size: 120px; --link-size: 80px; --spoke: 8px; }
-  .cover-link { font-size: 12px; padding: 4px; }
+  .cover-orbit { --mark-size: 112px; --link-size: 84px; --spoke: 8px; }
+  .cover-link { font-size: 12px; padding: 4px 2px; }
+  .cover-logo img { width: calc(100% - 6px); }
   .panel-calendar, .panel-editorial { --panel-gutter: 20px; }
   .panel-body { padding: 14px; }
   .calendar-weekdays, .calendar-days { gap: 2px; }
@@ -410,6 +400,55 @@ h2 { font-size: 43px; font-weight: 820; line-height: 1.08; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .cover-logo { animation: logo-drop 720ms both; }
+  .cover-logo::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 1px solid var(--yellow);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: landing-pulse 570ms 430ms ease-out both;
+  }
+  .cover-orbit::before, .cover-orbit::after { animation: orbit-appear 420ms 470ms ease-out both; }
+  .cover-link { animation: link-appear 300ms var(--intro-delay) cubic-bezier(.2, .75, .3, 1) both; }
+  .cover-calendar { --intro-delay: 740ms; --intro-y: 8px; }
+  .cover-editorial { --intro-delay: 815ms; --intro-x: 8px; }
+  .cover-traces { --intro-delay: 890ms; --intro-x: -8px; }
+  .cover-submit { --intro-delay: 965ms; --intro-y: -8px; }
+  .cover-orbit:focus-within :is(.cover-logo, .cover-link),
+  .cover-orbit:focus-within::before,
+  .cover-orbit:focus-within::after { animation-duration: 1ms; animation-delay: 0s; }
+  .cover-orbit:focus-within .cover-logo::after { visibility: hidden; }
   .cover-link, .cover-logo, .cover-link::after { transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease; }
   .agenda-entry summary::after { transition: transform 160ms ease-out; }
+}
+
+@keyframes logo-drop {
+  0% { opacity: 0; transform: translateY(calc(-1 * min(60vh, 500px))); animation-timing-function: ease-in; }
+  28% { opacity: 1; }
+  60% { transform: translateY(0) scale(1.035, .965); animation-timing-function: ease-out; }
+  79% { transform: translateY(-12px) scale(.99, 1.01); }
+  92% { transform: translateY(2px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes landing-pulse {
+  0% { opacity: 0; transform: scale(1); }
+  8% { opacity: .8; }
+  to { opacity: 0; transform: scale(1.52); }
+}
+
+@keyframes orbit-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes link-appear {
+  from {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(var(--intro-x, 0), var(--intro-y, 0)) scale(.9);
+  }
+  to { opacity: 1; transform: none; }
 }
