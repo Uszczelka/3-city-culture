@@ -413,6 +413,10 @@ h2 { font-size: 43px; font-weight: 820; line-height: 1.08; }
   .calendar-weekdays, .calendar-days { gap: 2px; }
 }
 
+@media (min-width: 721px) {
+  .cover-orbit::before { content: none; }
+}
+
 @media (max-height: 630px) and (min-width: 721px) {
   .cover-orbit { --mark-size: 174px; --link-size: 106px; --spoke: 20px; }
 }
